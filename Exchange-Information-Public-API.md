@@ -1,13 +1,11 @@
 # Public API Endpoints
 ## Terminology
-* `base currency` refers to the asset that is the `volume` of a symbol.
-* `quote currency` refers to the asset that is the `price` of a symbol.
-* `amount=price*volume`, `amount` measured by `quote currency`.
+* `totalAmount=price*volume`,.
 
 ## Market Data endpoints
 ### Exchange information
 ```
-GET https://coinchase.com/api/x/public/exchangeInfo
+GET https://api.cashfinex.com/api/currency/exchangeInfo
 ```
 Current exchange trading rules and symbol information
 
@@ -16,34 +14,26 @@ NONE
 
 **Response:**
 ```javascript
-{
-    "timezone": "+08",
-    "serverTime": 1567687793952369,
-    "pairs":
-    [
+ "currencies": [
         {
-            "name": "BTC/USDT",
-            "base_currency": "BTC",
-            "quote_currency": "USDT",
-            "base_currency_precision": 6, // decimal precision of base currency
-            "quote_currency_precision": 2, // decimal precision of quote currency
-            "status": true, // true: trading false: suspend
-            "maker_fee": "0.001", // maker fee 0.1%
-            "taker_fee": "0.001", // taker fee 0.1%
-            "min_price": "0.01",
-            "max_price": "10000000000",
-            "min_volume": "0.002",
-            "max_volume": "10000000000",
-            "issue_price": "9970",
-            "issue_time": 1569204000
-        }
-    ]
-}
+            "currencyName": "Litecoin",
+            "currencySymbol": "LTC",
+            "minDepositAmt": 0.01,
+            "maxDepositAmt": 100,
+            "minWithdrawalAmt": 0.0001,
+            "maxWithdrawalAmt": 500,
+            "withdrawalFee": 0.25,
+            "updated": "2018-11-09T11:37:01.048Z",
+            "active": true,
+            "created": "2017-12-19T12:20:21.725Z",
+            "type": "Crypto",
+            "decimalLimit": 8
+        },
 ```
 
 ### Recent trades list
 ```
-GET https://coinchase.com/api/x/public/trades
+GET https://api.cashfinex.com/api/trades/latestTrades
 ```
 Get recent trades (up to last 500).
 
@@ -56,22 +46,23 @@ limit | INT | NO | Default 100; max 500.
 
 **Response:**
 ```javascript
-Example: /api/x/public/trades?pair=BTC/USDT&limit=100
+Example: https://api.cashfinex.com/api/trades/latestTrades?pair=BUX/EUR&limit=100
 
-[
-  {
-      "id": 1169584632568483840,
-      "created_at": 1567685680893075,
-      "price": "0.092",
-      "volume": "2",
-      "initiative": 1 // 1: initiative buy, 2: initiative sell
-  }
-]
+  "trades": [
+        {
+            "amount": 6,
+            "price": 3,
+            "totalAmount": 18,
+            "type": "Trade",
+            "created": "2018-11-06T09:39:20.923Z",
+            "active": true,
+            "pair": "BUX/EUR"
+        },
 ```
 
 ### order book
 ```
-GET https://coinchase.com/api/x/public/orderbook
+GET https://api.cashfinex.com/api/orders/getBidsAndAsks?pair=BTC/USD
 ```
 
 **Parameters:**
@@ -83,19 +74,19 @@ limit | INT | NO | Default 10 Valid limits:[10, 100]
 
 **Response:**
 ```javascript
-Example: /api/x/public/orderbook?pair=BTC/USDT
+Example: /api/orders/getBidsAndAsks?pair=BTC/USD
 
 {
-  "bids": [
-    [
-      "4.00000000",     // price
-      "431.00000000"    // volume
+  "asks": [
+    [  
+       8638.19,
+       10.28380756
     ]
   ],
-  "asks": [
+  "bids": [
     [
-      "4.00000200",
-      "12.00000000"
+      8639.09,
+      0.15522202
     ]
   ]
 }
@@ -103,7 +94,7 @@ Example: /api/x/public/orderbook?pair=BTC/USDT
 
 ### 24hr ticker price change statistics
 ```
-GET https://coinchase.com/api/x/public/ticker/24hr
+GET https://api2.grandfinex.com/api/trades/tradeStats
 ```
 24 hour rolling window price change statistics. **Careful** when accessing this with no `pair`.
 
@@ -117,51 +108,42 @@ pair | STRING | NO |
 
 **Response:**
 ```javascript
-Example: /api/x/public/ticker/24hr?pair=BTC/USDT
+Example: /api/trades/tradeStats?pair=BTC/USDT
 
 {
-    "start_price": "27.84", // Price before 24 hours
-    "current_price": "26.87", // current price
-    "percent": "-0.0348", // -3.48%
+    "first": "27.84", // Price before 24 hours
+    "Last": "26.87", // current price
     "high": "27.33", // high price
     "low": "26.75", // low price
-    "amount": "4449349.207", // USDT
-    "volume": "164679.4", // BTC
-    "sort": 3,
-    "base_full_name": "base_full_name",
+    "amount": "4449349.207", // BTC
+    "volume": "164679.4", // USD
     "count": 7368  // Trades executed count
 }
 ```
 OR
 ```javascript
-Example: /api/x/public/ticker/24hr
+Example: /api/trades/tradeStats
 
 {
     "BTC/USDT": 
     {
-        "amount": "22.64606206",
-        "base_full_name": "Bitcoin",
-        "current_price": "0.00000038",
-        "high": "0.0000004",
-        "low": "0.00000037",
-        "percent": "-0.0952",
-        "sort": 7,
-        "start_price": "0.00000042",
-        "volume": "59193602",
-        "count": 76
+       "first": "27.84", // Price before 24 hours
+       "Last": "26.87", // current price
+       "high": "27.33", // high price
+       "low": "26.75", // low price
+       "amount": "4449349.207", // BTC
+       "volume": "164679.4", // USD
+       "count": 7368  // Trades executed count
     },
-    "ETH/USDT": 
+    "BTC/BUX": 
     {
-        "amount": "1040779.9498851",
-        "base_full_name": "Ethereum",
-        "current_price": "0.0893",
-        "high": "0.0894",
-        "low": "0.0891",
-        "percent": "0",
-        "sort": 1,
-        "start_price": "0.0893",
-        "volume": "11662164.5",
-        "count": 190
+         "first": "27.84", // Price before 24 hours
+         "Last": "26.87", // current price
+         "high": "27.33", // high price
+         "low": "26.75", // low price
+         "amount": "4449349.207", // BTC
+         "volume": "164679.4", // BUX
+         "count": 7368  // Trades executed count
     },
     ...
 }
