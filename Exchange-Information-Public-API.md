@@ -94,7 +94,7 @@ Example: /api/orders/getBidsAndAsks?pair=BTC/USD
 
 ### 24hr ticker price change statistics
 ```
-GET https://api2.grandfinex.com/api/trades/tradeStats
+GET https://api.cashfinex.com/api/trades/tradeStats
 ```
 24 hour rolling window price change statistics. **Careful** when accessing this with no `pair`.
 
