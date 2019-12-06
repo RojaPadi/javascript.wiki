@@ -30,4 +30,25 @@ MethodName: navBarStats
                  "Volume":295.5889475,
                  "TotalTradeVolume":27032.44653823
                }
+```
+**depthChartData**
+
+Request:
+```
+MethodName: statRecordsByPair
+```
+
+**Response:**
+```javascript
+ "depthChartData":{ 
+                    "sellOrders":[
+                      [8115.7,591.32],
+                      [8116.4,591.32],
+                      [8116.7,568.11]],
+                    "buyOrders":[
+                      [8210.1,9.56],
+                      [8211.5,9.57],
+                      [8213.3,17.18],]
+                  },"pair":"BTC/USD"}]
+```
 
