@@ -1,7 +1,8 @@
 # Web Sockets
+**Pay Load**
 
-```
 Request:
+```
 MethodName: statRecordsByPair
 ```
 
@@ -14,8 +15,9 @@ MethodName: statRecordsByPair
         }
 ```
 **24 Hours trade stats**
-```
+
 Request:
+```
 MethodName: navBarStats
 ```
 
